@@ -1,0 +1,8 @@
+.*
+!.gitignore
+.vscode/
+.vscode-server/
+*.o
+*.out
+*.bin
+*.class

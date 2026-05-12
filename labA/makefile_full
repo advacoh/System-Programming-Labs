@@ -1,0 +1,30 @@
+
+CC         = gcc
+CFLAGS     = -g -m32 -Wall
+NASM       = nasm
+NASMFLAGS  = -g -f elf -w+all
+
+
+all: main
+
+
+main: main.o numbers.o add.o
+	$(CC) $(CFLAGS) -o main main.o numbers.o add.o
+
+
+main.o: main.c
+	$(CC) $(CFLAGS) -c -o main.o main.c
+
+numbers.o: numbers.c
+	$(CC) $(CFLAGS) -c -o numbers.o numbers.c
+
+
+add.o: add.s
+	$(NASM) $(NASMFLAGS) -o add.o add.s
+
+encoder: encoder.c
+	$(CC) $(CFLAGS) encoder.c -o encoder
+
+.PHONY: clean
+clean:
+	rm -f *.o main
